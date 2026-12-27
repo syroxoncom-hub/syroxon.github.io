@@ -8,7 +8,11 @@ export async function getStaticPaths() {
 }
 const { a, related } = Astro.props; const d = a.data; const cat = categories[d.category][0];
 let hasAff = false;
-const body = (a.rendered?.html ?? '').replace(/<a\s[^>]*>/g, (tag) => {
+// Hide leftover draft notes and show checklist boxes properly
+const clean = (a.rendered?.html ?? '')
+  .replace(/<h2[^>]*>\s*Suggested internal links[\s\S]*?(?=<h2[\s>]|$)/gi, '')
+  .replace(/<li>(\s*(?:<p>)?\s*)\[ \]\s*/g, '<li>$1☐ ');
+const body = clean.replace(/<a\s[^>]*>/g, (tag) => {
   const href = tag.match(/\shref="(https?:\/\/[^"]+)"/)?.[1];
   if (!href) return tag;
   let u: URL;
