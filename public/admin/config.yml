@@ -180,6 +180,12 @@
        "required": false
       },
       {
+       "name": "amazonTag",
+       "label": "Amazon.com tracking ID",
+       "widget": "string",
+       "required": false
+      },
+      {
        "name": "affiliates",
        "label": "Affiliate links",
        "widget": "list",
