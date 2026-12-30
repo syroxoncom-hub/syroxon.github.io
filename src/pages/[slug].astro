@@ -7,6 +7,8 @@ export async function getStaticPaths() {
   return all.map((a) => ({ params: { slug: a.id }, props: { a, related: all.filter((b) => b.id !== a.id && b.data.category === a.data.category).slice(0, 3) } }));
 }
 const { a, related } = Astro.props; const d = a.data; const cat = categories[d.category][0];
+// Articles that link back to the AI writing tools pillar page
+const inCluster = ['best-ai-writing-assistants', 'best-ai-research-tools', 'best-ai-productivity-tools', 'best-ai-automation-tools', 'content-optimization-seo-ai-search', 'keyword-research-website-growth'].includes(a.id);
 let hasAff = false;
 // Hide leftover draft notes and show checklist boxes properly
 const clean = (a.rendered?.html ?? '')
@@ -40,6 +42,7 @@ const schema = [
 {d.image && <img class="cover" src={d.image} alt={d.title} width="1200" height="630">}
 {s.adsEnabled && <Fragment set:html={s.adTop} />}
 <article set:html={body} />
+{inCluster && <p class="note">Read the complete guide: <a href="/ai-writing-tools/">AI writing tools, their types and how to choose</a></p>}
 {s.adsEnabled && <Fragment set:html={s.adBottom} />}
 </div>
 <h2>Related guides</h2><List items={related} />
