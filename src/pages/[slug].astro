@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro'; import List from '../layouts/List.astro';
 import { getCollection } from 'astro:content';
 import { settings as s, categories, abs } from '../data/site';
+import { examples } from '../data/examples';
 export async function getStaticPaths() {
   const all = await getCollection('articles');
   return all.map((a) => ({ params: { slug: a.id }, props: { a, related: all.filter((b) => b.id !== a.id && b.data.category === a.data.category).slice(0, 3) } }));
@@ -14,7 +15,7 @@ let hasAff = false;
 const clean = (a.rendered?.html ?? '')
   .replace(/<h2[^>]*>\s*Suggested internal links[\s\S]*?(?=<h2[\s>]|$)/gi, '')
   .replace(/<li>(\s*(?:<p>)?\s*)\[ \]\s*/g, '<li>$1☐ ');
-const body = clean.replace(/<a\s[^>]*>/g, (tag) => {
+const linked = clean.replace(/<a\s[^>]*>/g, (tag) => {
   const href = tag.match(/\shref="(https?:\/\/[^"]+)"/)?.[1];
   if (!href) return tag;
   let u: URL;
@@ -28,6 +29,10 @@ const body = clean.replace(/<a\s[^>]*>/g, (tag) => {
   hasAff = true;
   return `<a href="${to.replace(/&/g, '&amp;').replace(/"/g, '%22')}" rel="sponsored nofollow noopener">`;
 });
+// Place the sourced example before the verdict or FAQ, or at the end
+const extra = examples[a.id] ?? '';
+const at = linked.search(/<h2[^>]*>\s*(?:Final verdict|Frequently asked)/i);
+const body = at >= 0 ? linked.slice(0, at) + extra + linked.slice(at) : linked + extra;
 const url = abs(`/${a.id}/`);
 const schema = [
   { '@type': 'BlogPosting', headline: d.title, ...(d.image ? { image: abs(d.image) } : {}), description: d.description, datePublished: d.date.toISOString(), dateModified: d.updated.toISOString(), mainEntityOfPage: url, author: { '@type': 'Person', name: s.author, url: abs('/about/'), sameAs: ['https://www.amazon.com/author/MerryMote'] }, publisher: { '@id': abs('/#org') } },
