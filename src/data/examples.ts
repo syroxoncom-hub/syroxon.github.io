@@ -29,5 +29,56 @@ export const examples: Record<string, string> = {
 <h2>What Google says about AI-written content</h2>
 <p>Google's <a href="https://developers.google.com/search/blog/2023/02/google-search-and-ai-content">guidance</a> says appropriate use of AI is not against its rules, but using automation mainly to manipulate rankings is. Its <a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content">documentation on generative AI</a> warns that producing many pages without adding value may break its spam policy on scaled content abuse, and asks publishers to check AI output for accuracy before publishing.</p>
 <p>A practical test before you publish: what does this page give the reader that the top results do not? It could be your own photo, a measured result, a local detail or a clearer explanation. If you cannot name one, keep working on it.</p>
+`,
+'how-to-choose-the-right-laptop': `
+<h2>Check this first: Windows 10 is no longer supported</h2>
+<p>Microsoft <a href="https://support.microsoft.com/kb/5056949">ended support for Windows 10</a> on 14 October 2025, including regular security updates and technical help. This matters when you buy used or old stock. A cheap laptop may still switch on and feel fine, yet be unable to meet Windows 11 requirements such as TPM 2.0 and Secure Boot.</p>
+<p>Before paying, ask for the exact processor model and check that the machine officially supports the operating system you plan to use. Add the cost of a new battery to a used laptop if it drains quickly.</p>
+`,
+'how-to-buy-a-smartphone': `
+<h2>How long will the phone get updates?</h2>
+<p>In the European Union, rules that <a href="https://single-market-economy.ec.europa.eu/news/new-eu-rules-durable-energy-efficient-and-repairable-smartphones-and-tablets-start-applying-2025-06-20_en">started applying on 20 June 2025</a> require operating system updates for at least five years after the last unit of a model is sold. They cover phones placed on the EU market from that date, with some exceptions.</p>
+<p>If you buy elsewhere, or buy an older model, do not assume the same. Look up the maker's stated update period for that exact model. A cheaper phone with one year of updates left can cost more than a dearer one with five.</p>
+`,
+'how-to-choose-a-monitor': `
+<h2>A quick calculation: size and sharpness</h2>
+<p>Resolution alone does not tell you how sharp a screen looks. What matters is pixels per inch (PPI): take the diagonal resolution and divide it by the screen size. These figures are our own arithmetic.</p>
+<table><thead><tr><th>Screen</th><th>Approximate PPI</th></tr></thead><tbody><tr><td>24 inch, 1920 x 1080</td><td>92</td></tr><tr><td>27 inch, 2560 x 1440</td><td>109</td></tr><tr><td>27 inch, 3840 x 2160</td><td>163</td></tr></tbody></table>
+<p>The same 1080p picture stretched to 27 inches drops to about 82 PPI, so small text looks softer. If you read or write all day, compare PPI, not only screen size.</p>
+`,
+'how-to-choose-a-wi-fi-router': `
+<h2>A real example: malware on home routers</h2>
+<p>In 2018 the FBI warned that attackers had infected hundreds of thousands of home and office routers with malware called VPNFilter. It <a href="https://www.ic3.gov/PSA/2018/PSA180525">advised owners to reboot them</a> to disrupt the malware. A reboot was a temporary step, not a full cure.</p>
+<p>So security support is part of the price of a router. Before buying, check that the maker still releases firmware updates for that model. After setting it up, change the default admin password, install updates and turn off remote management if you do not need it.</p>
+`,
+'improve-online-privacy': `
+<h2>A real example: your friends' apps and your data</h2>
+<p>In 2019 the US Federal Trade Commission announced that Facebook would pay a <a href="https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook">5 billion dollar penalty</a> to settle privacy charges. Among the allegations: data about users' friends was shared with third-party app developers, even when those friends had chosen stricter settings.</p>
+<p>Privacy settings help, but they are not the whole answer. Once a month, remove connected apps you no longer use, and do not post what you would not want copied.</p>
+`,
+'keyword-research-website-growth': `
+<h2>Why tools cannot show every search</h2>
+<p>Google has said that about <a href="https://searchengineland.com/google-reaffirms-15-searches-new-never-searched-273786">15 percent of the searches it sees each day are new</a>. A keyword tool that reports no volume for a phrase does not prove that nobody needs the answer.</p>
+<p>An illustration: a small repair shop may see little data for a very specific question about one laptop fault. If three customers asked it this month, it is still worth a clear page. Collect real questions from email, chat and phone calls, then compare them with what your tools show.</p>
+`,
+'wordpress-vs-wix': `
+<h2>How widely each one is used</h2>
+<p>According to <a href="https://w3techs.com/technologies/details/cm-wordpress">W3Techs</a> figures from late 2026, WordPress runs roughly four in ten of all websites, while Wix is at about 4 percent. The WordPress share has fallen from its early 2025 peak but is still far larger.</p>
+<p>Popularity is not the same as fit. A large share usually means more themes, plugins and freelancers to hire. It also means you are responsible for more choices and updates when you host WordPress yourself. A shop owner who only needs five simple pages may be happier with a builder that handles that for them.</p>
+`,
+'mailchimp-vs-brevo': `
+<h2>An example of why the pricing model matters</h2>
+<p>The two services count differently. In broad terms, <a href="https://mailchimp.com/resources/mailchimp-vs-brevo/">Mailchimp prices by number of contacts and Brevo by email volume sent</a>, with limits that vary by plan.</p>
+<p>Imagine a list of 5,000 people who get one newsletter a month, which is 5,000 emails. Now imagine 500 people who get ten emails a month, also 5,000 emails. Volume is the same but the list is ten times smaller in the second case, so the cheaper service may differ. Enter your own two numbers into both pricing pages, and check which inactive contacts are counted.</p>
+`,
+'trello-vs-asana': `
+<h2>A limit to check before your team moves in</h2>
+<p>Trello's free Workspaces are limited to <a href="https://support.atlassian.com/trello/docs/workspace-user-limit">10 collaborators</a>. The limit counts the whole Workspace, not a single board, and a Workspace that goes over it can become view-only.</p>
+<p>An illustration: a team of seven that invites four clients as guests may reach eleven. Count employees, freelancers and clients before choosing a plan, and check Asana's current plan limits the same way.</p>
+`,
+'canva-vs-adobe-express': `
+<h2>A trap to avoid with logos</h2>
+<p>Canva explains that its logo templates and stock graphics can be used by other people too, so a logo built from them <a href="https://www.canva.com/help/trademarks-logo/">is not suitable for registering as a trademark</a>. You need elements that are exclusive to you, for example your own original drawing.</p>
+<p>If the logo is for a real business, decide this before printing signs and packaging. Read the licence terms of whichever tool you use, including Adobe Express, and keep your original design files.</p>
 `
 };
