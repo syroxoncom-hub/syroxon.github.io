@@ -1,0 +1,21 @@
+/* Modern design layer on top of the styles in Base.astro */
+html body{background:linear-gradient(180deg,#eef4ff 0,#f8fafc 28rem);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+html body h1,html body h2,html body h3{letter-spacing:-.02em;text-wrap:balance}
+html body .hero{border-radius:28px;box-shadow:0 24px 60px -24px #0f1f3d80}
+html body .hero h1{font-weight:850}
+html body .cards{gap:1.5rem}
+html body .card{border-radius:20px;border-color:#e6ebf2;box-shadow:0 2px 6px #0f1f3d0a,0 12px 32px -20px #0f1f3d40}
+html body .card:hover{transform:translateY(-5px);box-shadow:0 24px 44px -20px #0f1f3d59}
+html body .card h3{font-size:1.12rem;line-height:1.35}
+html body .post{background:#fff;max-width:48rem;padding:2rem;border:1px solid #e6ebf2;border-radius:24px;box-shadow:0 18px 50px -32px #0f1f3d59}
+html body .post h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.18}
+html body .post article{line-height:1.8;color:#1d2a44}
+html body .post article h2{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid #edf1f6}
+html body .post article h3{margin-top:1.8rem}
+html body .post article li{margin-bottom:.55rem}
+html body .post article a{text-underline-offset:3px}
+html body .post table{border-radius:12px;font-size:.95rem}
+html body .post th{background:#f1f5fb}
+html body .post .note{background:#effaf8;border-radius:0 12px 12px 0;padding:.6rem .9rem}
+html body .cover{border-radius:18px}
+@media (max-width:640px){html body main{padding:.9rem}html body .post{padding:1.1rem;border-radius:18px;font-size:1.05rem}html body .hero{border-radius:20px}}
