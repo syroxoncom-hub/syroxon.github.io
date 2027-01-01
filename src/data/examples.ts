@@ -39,6 +39,11 @@ export const examples: Record<string, string> = {
 <p>Check three things before buying: which graphics chip this exact listing includes (the title does not say), who the seller is and whether the memory or storage was upgraded after it left HP, and what the warranty covers. Most people who only browse, write and join calls do not need this much machine.</p>
 <p><a href="https://www.amazon.com/dp/B0HTSDPTQV?tag=syroxon-20" rel="sponsored nofollow noopener">See this HP ZBook configuration on Amazon</a></p>
 <p class="note">Affiliate link: we may earn a commission at no extra cost to you. As an Amazon Associate, Syroxon earns from qualifying purchases.</p>
+<h2>Shopping for a MacBook Pro M5 Max on eBay</h2>
+<p>The M5 Max is aimed at heavy work such as video editing, 3D and large code builds. Listings differ a lot in memory, storage, screen size and condition, so compare the full specification, not just the chip name.</p>
+<p>Before paying: check the seller's rating and history, read the return policy, and be wary of a price far below similar listings. For a used machine, ask for the battery cycle count and confirm that it has been signed out of the previous owner's Apple account, so Activation Lock will not block you.</p>
+<p><a href="https://www.ebay.com/sch/i.html?_nkw=macbook+m5+max&amp;mkevt=1&amp;mkcid=1&amp;mkrid=711-53200-19255-0&amp;campid=5339298637&amp;toolid=10001" rel="sponsored nofollow noopener">Browse MacBook M5 Max listings on eBay</a></p>
+<p class="note">Affiliate link: we may earn a commission at no extra cost to you.</p>
 `,
 'how-to-buy-a-smartphone': `
 <h2>How long will the phone get updates?</h2>
