@@ -34,6 +34,11 @@ export const examples: Record<string, string> = {
 <h2>Check this first: Windows 10 is no longer supported</h2>
 <p>Microsoft <a href="https://support.microsoft.com/kb/5056949">ended support for Windows 10</a> on 14 October 2025, including regular security updates and technical help. This matters when you buy used or old stock. A cheap laptop may still switch on and feel fine, yet be unable to meet Windows 11 requirements such as TPM 2.0 and Secure Boot.</p>
 <p>Before paying, ask for the exact processor model and check that the machine officially supports the operating system you plan to use. Add the cost of a new battery to a used laptop if it drains quickly.</p>
+<h2>A workstation example: HP ZBook Fury 16 G11</h2>
+<p>If your work is heavier than browsing and office files, this is the kind of machine to compare. The Amazon listing for this configuration states a 16-inch WUXGA screen, an Intel Core i7-13850HX (20 cores), 32GB of DDR5 memory, a 4TB NVMe drive, Wi-Fi 7 and Windows 11 Pro. We have not tested it.</p>
+<p>Check three things before buying: which graphics chip this exact listing includes (the title does not say), who the seller is and whether the memory or storage was upgraded after it left HP, and what the warranty covers. Most people who only browse, write and join calls do not need this much machine.</p>
+<p><a href="https://www.amazon.com/dp/B0HTSDPTQV?tag=syroxon-20" rel="sponsored nofollow noopener">See this HP ZBook configuration on Amazon</a></p>
+<p class="note">Affiliate link: we may earn a commission at no extra cost to you. As an Amazon Associate, Syroxon earns from qualifying purchases.</p>
 `,
 'how-to-buy-a-smartphone': `
 <h2>How long will the phone get updates?</h2>
