@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro'; import List from '../layouts/List.astr
 import { getCollection } from 'astro:content';
 import { settings as s, categories, abs } from '../data/site';
 import { examples } from '../data/examples';
+import { guides } from '../data/guides';
 export async function getStaticPaths() {
   const all = await getCollection('articles');
   return all.map((a) => ({ params: { slug: a.id }, props: { a, related: all.filter((b) => b.id !== a.id && b.data.category === a.data.category).slice(0, 3) } }));
@@ -35,8 +36,10 @@ const linked = clean.replace(/<a\s[^>]*>/g, (tag) => {
   hasAff = true;
   return `<a href="${to.replace(/&/g, '&amp;').replace(/"/g, '%22')}" rel="sponsored nofollow noopener">`;
 });
-// Place the sourced example before the verdict or FAQ, or at the end
-const extra = examples[a.id] ?? '';
+// Place the added sections before the verdict or FAQ, or at the end
+const extra = (guides[a.id] ?? '') + (examples[a.id] ?? '');
+// Added sections carry their own affiliate links, so show the top notice for them too
+if (extra.includes('rel="sponsored')) hasAff = true;
 const at = linked.search(/<h2[^>]*>\s*(?:Final verdict|Frequently asked)/i);
 const body = at >= 0 ? linked.slice(0, at) + extra + linked.slice(at) : linked + extra;
 const url = abs(`/${a.id}/`);
