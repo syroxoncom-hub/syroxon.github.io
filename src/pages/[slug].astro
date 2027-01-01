@@ -24,6 +24,12 @@ const linked = clean.replace(/<a\s[^>]*>/g, (tag) => {
   let to = '';
   if (s.amazonTag && on('amazon.com')) { u.searchParams.set('tag', s.amazonTag); to = u.href; }
   else if (on('amzn.to')) to = u.href;
+  else if (s.ebayCampaign && on('ebay.com')) {
+    // eBay Partner Network tracking parameters for ebay.com
+    const p = { mkevt: '1', mkcid: '1', mkrid: '711-53200-19255-0', campid: s.ebayCampaign, toolid: '10001' };
+    for (const [k, v] of Object.entries(p)) u.searchParams.set(k, v);
+    to = u.href;
+  }
   else to = s.affiliates.find((f) => f.enabled && f.url && on(f.domain))?.url ?? '';
   if (!to) return tag;
   hasAff = true;
