@@ -9,6 +9,9 @@ export async function getStaticPaths() {
   return all.map((a) => ({ params: { slug: a.id }, props: { a, related: all.filter((b) => b.id !== a.id && b.data.category === a.data.category).slice(0, 3) } }));
 }
 const { a, related } = Astro.props; const d = a.data; const cat = categories[d.category][0];
+// Hardware buying guides are by the site author; everything else is by MerryMote
+const hardware = ['how-to-choose-the-right-laptop', 'how-to-buy-a-smartphone', 'how-to-choose-a-monitor', 'how-to-choose-a-wi-fi-router'].includes(a.id);
+const author = hardware ? s.author : 'MerryMote';
 // Articles that link back to the AI writing tools pillar page
 const inCluster = ['best-ai-writing-assistants', 'best-ai-research-tools', 'best-ai-productivity-tools', 'best-ai-automation-tools', 'content-optimization-seo-ai-search', 'keyword-research-website-growth'].includes(a.id);
 let hasAff = false;
@@ -44,14 +47,14 @@ const at = linked.search(/<h2[^>]*>\s*(?:Final verdict|Frequently asked)/i);
 const body = at >= 0 ? linked.slice(0, at) + extra + linked.slice(at) : linked + extra;
 const url = abs(`/${a.id}/`);
 const schema = [
-  { '@type': 'BlogPosting', headline: d.title, ...(d.image ? { image: abs(d.image) } : {}), description: d.description, datePublished: d.date.toISOString(), dateModified: d.updated.toISOString(), mainEntityOfPage: url, author: { '@type': 'Person', name: s.author, url: abs('/about/'), sameAs: ['https://www.amazon.com/author/MerryMote'] }, publisher: { '@id': abs('/#org') } },
+  { '@type': 'BlogPosting', headline: d.title, ...(d.image ? { image: abs(d.image) } : {}), description: d.description, datePublished: d.date.toISOString(), dateModified: d.updated.toISOString(), mainEntityOfPage: url, author: { '@type': 'Person', name: author, url: abs('/about/'), ...(hardware ? {} : { sameAs: ['https://www.amazon.com/author/MerryMote'] }) }, publisher: { '@id': abs('/#org') } },
   { '@type': 'BreadcrumbList', itemListElement: [['Home', abs('/')], [cat, abs(`/category/${d.category}/`)], [d.title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ...(d.faq.length ? [{ '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [])];
 ---
 <Base title={d.title} description={d.description} schema={schema} type="article" image={d.image}>
 <div class="post">
 <p class="note"><a href={`/category/${d.category}/`}>{cat}</a></p><h1>{d.title}</h1>
-<p><small>By {s.author}. Updated <time datetime={d.updated.toISOString()}>{d.updated.toISOString().slice(0, 10)}</time></small></p>
+<p><small>By {author}. Updated <time datetime={d.updated.toISOString()}>{d.updated.toISOString().slice(0, 10)}</time></small></p>
 {hasAff && <p class="note">This article contains affiliate links. We may earn a commission at no extra cost to you. As an Amazon Associate, Syroxon earns from qualifying purchases.</p>}
 {d.image && <img class="cover" src={d.image} alt={d.title} width="1200" height="630">}
 {s.adsEnabled && <Fragment set:html={s.adTop} />}
