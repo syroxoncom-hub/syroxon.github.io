@@ -4,4 +4,6 @@ import { z } from 'astro/zod';
 export const collections = { articles: defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/articles' }),
   schema: z.object({ title: z.string(), description: z.string(), category: z.string(), image: z.string().optional(), date: z.coerce.date(), updated: z.coerce.date(), faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]) })
+    // Default cover for the pillar article; an image chosen in the dashboard replaces it
+    .transform((d) => ({ ...d, image: d.image || (d.title.startsWith('AI Writing Tools:') ? '/images/ai-writing-tools.svg' : undefined) }))
 })};

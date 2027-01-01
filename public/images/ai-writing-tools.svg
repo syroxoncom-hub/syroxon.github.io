@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0f1f3d"/><stop offset="1" stop-color="#0b756a"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+<text x="90" y="170" font-size="34" fill="#5eead4">SYROXON</text>
+<text x="90" y="300" font-size="96" fill="#ffffff">AI Writing Tools</text>
+<text x="90" y="400" font-size="42" fill="#dce6f5">Types, uses and how to choose</text>
+</g>
+<rect x="90" y="460" width="240" height="14" rx="7" fill="#ffc94d"/>
+</svg>
