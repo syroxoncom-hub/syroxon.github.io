@@ -20,7 +20,7 @@ const t = { ga4: s.ga4, clarity: s.clarity };
 <header class="top"><div class="bar"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36">{s.siteName}</a><nav>{Object.entries(categories).map(([k, [n]]) => <a href={`/category/${k}/`} aria-current={Astro.url.pathname.startsWith(`/category/${k}`) ? 'page' : undefined}>{n}</a>)}</nav></div></header>
 <main><slot /></main>
 <footer><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/terms/">Terms</a><a href="/editorial-policy/">Editorial policy</a><a href="/disclosure/">Disclosure</a><a href="#" id="revoke" hidden>Cookie settings</a></footer>
-<div id="consent" hidden>We use cookies for analytics and ads. <button data-v="yes">Accept</button> <button data-v="no">Decline</button></div>
+<div id="consent" hidden>We use analytics cookies if you accept. Google ads may also use cookies: see our <a href="/cookies/" style="color:#b9e8e1">Cookie policy</a>. <button data-v="yes">Accept</button> <button data-v="no">Decline</button></div>
 <script is:inline define:vars={{ t }}>
 const add = (src) => { const e = document.createElement('script'); e.async = true; e.src = src; e.crossOrigin = 'anonymous'; document.head.append(e); };
 const box = document.getElementById('consent');
