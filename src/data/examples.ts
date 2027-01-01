@@ -55,6 +55,12 @@ export const examples: Record<string, string> = {
 <h2>A real example: malware on home routers</h2>
 <p>In 2018 the FBI warned that attackers had infected hundreds of thousands of home and office routers with malware called VPNFilter. It <a href="https://www.ic3.gov/PSA/2018/PSA180525">advised owners to reboot them</a> to disrupt the malware. A reboot was a temporary step, not a full cure.</p>
 <p>So security support is part of the price of a router. Before buying, check that the maker still releases firmware updates for that model. After setting it up, change the default admin password, install updates and turn off remote management if you do not need it.</p>
+<h2>Should you use a used business router at home?</h2>
+<p>Renewed business routers such as the Cisco ISR 4331 can look like a bargain. For most homes they are the wrong tool. This model has no built-in Wi-Fi, so you would need a separate access point, and setting it up normally means learning Cisco's command line. It is built for a rack, so think about size and fan noise too.</p>
+<p>Check its age as well. Cisco <a href="https://www.cisco.com/c/en/us/products/collateral/routers/4000-series-integrated-services-routers-isr/select-isr4k-series-platform-eol.html">stopped selling this series</a> on 7 November 2023, and the end-of-life notice lists November 2028 as the end of security support.</p>
+<p>It can make sense if you are studying networking and want real hardware to practise on. If you just want reliable Wi-Fi, buy a current home router or mesh system.</p>
+<p><a href="https://www.amazon.com/s?k=Cisco+ISR4331&tag=syroxon-20" rel="sponsored nofollow noopener">Search for the Cisco ISR 4331 on Amazon</a></p>
+<p class="note">Affiliate link: we may earn a commission at no extra cost to you. As an Amazon Associate, Syroxon earns from qualifying purchases.</p>
 `,
 'improve-online-privacy': `
 <h2>A real example: your friends' apps and your data</h2>
