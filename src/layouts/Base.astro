@@ -3,7 +3,7 @@ import { settings as s, categories, abs } from '../data/site';
 const { image, title, description, schema = [], noindex = false, type = 'website' } = Astro.props;
 const url = abs(Astro.url.pathname);
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', '@id': abs('/#org'), name: s.siteName, url: abs('/'), logo: abs('/favicon.svg') }, ...schema] }).replace(/</g, '\\u003c');
-const t = { ga4: s.ga4, clarity: s.clarity, ads: s.adsEnabled ? s.adsenseClient : '' };
+const t = { ga4: s.ga4, clarity: s.clarity };
 ---
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,24 +12,42 @@ const t = { ga4: s.ga4, clarity: s.clarity, ads: s.adsEnabled ? s.adsenseClient 
 <meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:type" content={type}><meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'}>{image && <meta property="og:image" content={abs(image)}>}
 {s.gscVerification && <meta name="google-site-verification" content={s.gscVerification}>}
 {s.adsenseClient && <meta name="google-adsense-account" content={s.adsenseClient}>}
+{s.adsenseClient && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${s.adsenseClient}`} crossorigin="anonymous"></script>}
 {s.bingVerification && <meta name="msvalidate.01" content={s.bingVerification}>}
 <link rel="alternate" type="application/rss+xml" href="/rss.xml">
 <script type="application/ld+json" is:inline set:html={ld}></script>
 </head><body>
 <header class="top"><div class="bar"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36">{s.siteName}</a><nav>{Object.entries(categories).map(([k, [n]]) => <a href={`/category/${k}/`} aria-current={Astro.url.pathname.startsWith(`/category/${k}`) ? 'page' : undefined}>{n}</a>)}</nav></div></header>
 <main><slot /></main>
-<footer><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/terms/">Terms</a><a href="/editorial-policy/">Editorial policy</a><a href="/disclosure/">Disclosure</a></footer>
+<footer><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/terms/">Terms</a><a href="/editorial-policy/">Editorial policy</a><a href="/disclosure/">Disclosure</a><a href="#" id="revoke" hidden>Cookie settings</a></footer>
 <div id="consent" hidden>We use cookies for analytics and ads. <button data-v="yes">Accept</button> <button data-v="no">Decline</button></div>
 <script is:inline define:vars={{ t }}>
 const add = (src) => { const e = document.createElement('script'); e.async = true; e.src = src; e.crossOrigin = 'anonymous'; document.head.append(e); };
 const box = document.getElementById('consent');
+const revoke = document.getElementById('revoke');
+let loaded = false, europe = false;
 function load() {
+  if (loaded) return; loaded = true;
   if (t.ga4) { window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', t.ga4); add('https://www.googletagmanager.com/gtag/js?id=' + t.ga4); }
   if (t.clarity) { window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); }; add('https://www.clarity.ms/tag/' + t.clarity); }
-  if (t.ads) add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + t.ads);
 }
-let c; try { c = localStorage.getItem('consent'); } catch {}
-if (c === 'yes') load(); else if (!c && (t.ga4 || t.clarity || t.ads)) box.hidden = false;
+// Our own banner, for visitors who do not get Google's consent message
+function own() {
+  if (europe) return;
+  let c; try { c = localStorage.getItem('consent'); } catch {}
+  if (c === 'yes') load(); else if (!c && (t.ga4 || t.clarity)) box.hidden = false;
+}
+const timer = setTimeout(own, 4000);
+window.googlefc = window.googlefc || {};
+window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+window.googlefc.callbackQueue.push({ CONSENT_DATA_READY: () => window.__tcfapi('addEventListener', 2, (d, ok) => {
+  if (!ok) return;
+  clearTimeout(timer);
+  if (!d.gdprApplies) { own(); return; }
+  europe = true; box.hidden = true; revoke.hidden = false;
+  if ((d.eventStatus === 'tcloaded' || d.eventStatus === 'useractioncomplete') && d.purpose.consents[1] && d.purpose.consents[8]) load();
+}) });
+revoke.onclick = (e) => { e.preventDefault(); window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage); };
 box.onclick = (e) => { const v = e.target.dataset.v; if (!v) return; try { localStorage.setItem('consent', v); } catch {} box.hidden = true; if (v === 'yes') load(); };
 </script>
 </body></html>
