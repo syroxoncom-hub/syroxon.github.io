@@ -1,7 +1,7 @@
 {
  "backend": {
   "name": "github",
-  "repo": "syroxon/syroxon.github.io",
+  "repo": "syroxoncom-hub/syroxon.github.io",
   "branch": "main"
  },
  "media_folder": "public/images",
